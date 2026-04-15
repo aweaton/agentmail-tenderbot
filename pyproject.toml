@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentmail-tenderbot"
+version = "0.1.0"
+description = "Tenderbot-style email triage rebuilt for AgentMail"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "agentmail",
+  "openai>=1.0.0",
+  "python-dotenv",
+]
+
+[project.scripts]
+agentmail-tenderbot = "agentmail_tenderbot.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
